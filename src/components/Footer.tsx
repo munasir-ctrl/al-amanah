@@ -9,17 +9,16 @@ export function Footer() {
     <footer className="bg-navy-950 text-navy-200">
       <div className="container-app py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
+          
+          {/* Brand & Logo */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white font-bold text-lg">
-                A
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="font-bold text-white text-base">AL AMANAH</span>
-                <span className="text-primary-400 font-semibold text-xs tracking-wide uppercase">Medical Center</span>
-              </div>
-            </div>
+            <Link to="/" className="inline-block mb-4 focus:outline-none">
+              <img 
+                src="/logo.png" 
+                alt={siteConfig.name || "Al Amanah Medical Center"} 
+                className="h-10 w-auto object-contain brightness-0 invert" 
+              />
+            </Link>
             <p className="text-sm text-navy-300 leading-relaxed mb-5">
               Trusted healthcare in Sharjah since {siteConfig.established}. Medical and dental care delivered by experienced doctors with a patient-first approach.
             </p>
@@ -96,7 +95,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-navy-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-navy-400">
-            © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.legalName || "Al Amanah Medical Center"}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-navy-400">
             <Link to="/privacy-policy" className="hover:text-primary-400 transition-colors">Privacy Policy</Link>
