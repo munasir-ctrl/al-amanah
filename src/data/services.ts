@@ -15,7 +15,7 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    slug: 'dental-care', // Matches the "Dental Care" card link on your homepage
+    slug: 'dental-care',
     title: 'General Dentistry',
     category: 'Dental',
     shortDescription:
@@ -28,7 +28,6 @@ export const services: Service[] = [
       'Tooth-coloured fillings',
       'Gum disease management',
     ],
-    price: 'From AED 100',
     duration: '20–30 min',
     image: '/general%20dent.jpg',
     icon: 'Stethoscope',
@@ -48,7 +47,6 @@ export const services: Service[] = [
       'Personalised treatment plans',
       'Ongoing follow-up care',
     ],
-    price: 'AED 150',
     duration: '30 min',
     image: '/internal-med.jpg',
     icon: 'Stethoscope',
@@ -68,7 +66,6 @@ export const services: Service[] = [
       'Cardiovascular risk assessment',
       'ECG evaluation',
     ],
-    price: 'AED 200',
     duration: '30 min',
     image: '/cardio.jpg',
     icon: 'HeartPulse',
@@ -88,7 +85,6 @@ export const services: Service[] = [
       'Respiratory & gastrointestinal care',
       'Primary care support',
     ],
-    price: 'AED 150',
     duration: '20 min',
     image: '/internal-med.jpg',
     icon: 'Stethoscope',
@@ -108,7 +104,6 @@ export const services: Service[] = [
       'Chronic lifestyle & skin complaints',
       'Holistic support',
     ],
-    price: 'AED 150',
     duration: '30 min',
     image: '/homeopathy.jpg',
     icon: 'Sparkles',
@@ -128,7 +123,6 @@ export const services: Service[] = [
       'Holistic dietary counseling',
       'Natural wellness guidance',
     ],
-    price: 'AED 200',
     duration: '45 min',
     image: '/unani.jpg',
     icon: 'Activity',

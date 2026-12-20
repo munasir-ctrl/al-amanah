@@ -1,58 +1,64 @@
-import { Phone, MessageCircle, Calendar } from 'lucide-react';
+import { Phone, MessageCircle, Calendar, Mail } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 import { buildWhatsAppUrl, whatsappMessages } from '@/lib/whatsapp';
 import { Link } from 'react-router-dom';
 
 export function WhatsAppButton() {
   return (
-    <a
-      href={buildWhatsAppUrl(whatsappMessages.general)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#25D366] text-white p-3.5 sm:p-4 rounded-full shadow-lg hover:bg-[#1da851] hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center group"
-      aria-label="Chat on WhatsApp"
-    >
-      <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7 fill-current" />
-      <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-sm font-semibold px-0 group-hover:px-2">
-        Chat with us
-      </span>
-    </a>
+    <>
+      <Link
+        to="/book"
+        className="hidden xl:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-brand-blue hover:bg-brand-blueDark text-white px-2 py-3.5 rounded-l-md shadow-premium items-center gap-1.5 transition-colors"
+        style={{ writingMode: 'vertical-rl' }}
+        aria-label="Send Enquiry"
+      >
+        <Mail className="w-3.5 h-3.5 rotate-90 text-brand-green" />
+        <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">Enquiry</span>
+      </Link>
+
+      <a
+        href={buildWhatsAppUrl(whatsappMessages.general)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:bg-[#1da851] hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group"
+        aria-label="Chat on WhatsApp"
+      >
+        <MessageCircle className="w-6 h-6 fill-current" />
+        <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 text-xs font-semibold px-0 group-hover:px-1.5">
+          Chat with us
+        </span>
+      </a>
+    </>
   );
 }
 
 export function MobileStickyBar() {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-navy-100 px-3 py-2 flex items-center justify-around gap-2 lg:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 flex items-center gap-2 lg:hidden shadow-[0_-4px_16px_rgba(25,43,97,0.08)]">
       <a
         href={`tel:${siteConfig.phoneRaw}`}
-        className="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-navy-700 hover:text-primary-600 hover:bg-primary-50 active:scale-95 transition-all text-xs font-medium"
+        className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg border border-brand-blue/20 text-brand-blue text-xs font-semibold"
       >
-        <div className="w-8 h-8 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center mb-0.5">
-          <Phone className="w-4 h-4" />
-        </div>
-        <span>Call Now</span>
+        <Phone className="w-3.5 h-3.5 text-brand-green" />
+        <span>Call</span>
       </a>
 
       <a
         href={buildWhatsAppUrl(whatsappMessages.general)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[#25D366] hover:bg-[#25D366]/10 active:scale-95 transition-all text-xs font-medium"
+        className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#25D366] text-white text-xs font-semibold"
       >
-        <div className="w-8 h-8 rounded-full bg-[#25D366]/10 text-[#25D366] flex items-center justify-center mb-0.5">
-          <MessageCircle className="w-4 h-4 fill-current" />
-        </div>
+        <MessageCircle className="w-3.5 h-3.5 fill-current" />
         <span>WhatsApp</span>
       </a>
 
       <Link
         to="/book"
-        className="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-white bg-primary-600 hover:bg-primary-700 active:scale-95 transition-all text-xs font-semibold shadow-sm"
+        className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-brand-blue text-white text-xs font-semibold"
       >
-        <div className="w-8 h-8 rounded-full bg-white/20 text-white flex items-center justify-center mb-0.5">
-          <Calendar className="w-4 h-4" />
-        </div>
-        <span>Book Slot</span>
+        <Calendar className="w-3.5 h-3.5 text-brand-green" />
+        <span>Book</span>
       </Link>
     </div>
   );

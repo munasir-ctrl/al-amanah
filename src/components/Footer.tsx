@@ -6,43 +6,60 @@ import { services } from '@/data/services';
 
 export function Footer() {
   return (
-    <footer className="bg-navy-950 text-navy-200">
-      <div className="container-app py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          
-          {/* Brand & Logo */}
-          <div className="lg:col-span-1">
-            <Link to="/" className="inline-block mb-4 focus:outline-none">
-              <img 
-                src="/logo.png" 
-                alt={siteConfig.name || "Al Amanah Medical Center"} 
-                className="h-10 w-auto object-contain brightness-0 invert" 
+    <footer className="bg-brand-blue text-white border-t-4 border-brand-green">
+      <div className="container-app py-12 sm:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <Link to="/" className="inline-block mb-3 bg-white px-3 py-2 rounded-lg">
+              <img
+                src="/logo.png"
+                alt={siteConfig.name || 'Al Amanah Medical Center'}
+                className="h-9 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm text-navy-300 leading-relaxed mb-5">
-              Trusted healthcare in Sharjah since {siteConfig.established}. Medical and dental care delivered by experienced doctors with a patient-first approach.
+            <p className="text-sm text-white/85 leading-relaxed mb-4">
+              Trusted healthcare in Sharjah since {siteConfig.established}. Medical and dental care
+              with a patient-first approach.
             </p>
             <div className="flex gap-2">
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-9 h-9 rounded-lg bg-navy-800 hover:bg-primary-600 transition-colors" aria-label="Facebook">
-                <Facebook className="w-4 h-4 text-white" />
+              <a
+                href={siteConfig.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-brand-green flex items-center justify-center transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-4 h-4" />
               </a>
-              <a href={`tel:${siteConfig.phoneRaw}`} className="flex items-center justify-center w-9 h-9 rounded-lg bg-navy-800 hover:bg-primary-600 transition-colors" aria-label="Call">
-                <Phone className="w-4 h-4 text-white" />
+              <a
+                href={`tel:${siteConfig.phoneRaw}`}
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-brand-green flex items-center justify-center transition-colors"
+                aria-label="Call"
+              >
+                <Phone className="w-4 h-4" />
               </a>
-              <a href={buildWhatsAppUrl(whatsappMessages.general)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-9 h-9 rounded-lg bg-navy-800 hover:bg-[#25D366] transition-colors" aria-label="WhatsApp">
-                <MessageCircle className="w-4 h-4 text-white" />
+              <a
+                href={buildWhatsAppUrl(whatsappMessages.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#25D366] flex items-center justify-center transition-colors"
+                aria-label="WhatsApp"
+              >
+                <MessageCircle className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wide">Quick Links</h4>
-            <ul className="space-y-2.5">
+            <h4 className="font-serif text-lg text-white mb-3">Quick Links</h4>
+            <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-sm text-navy-300 hover:text-primary-400 transition-colors flex items-center gap-1 group">
-                    <ChevronRight className="w-3 h-3 text-primary-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <Link
+                    to={link.path}
+                    className="text-sm text-white/80 hover:text-brand-greenLight inline-flex items-center gap-1"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5 text-brand-green" />
                     {link.label}
                   </Link>
                 </li>
@@ -50,13 +67,15 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wide">Services</h4>
-            <ul className="space-y-2.5">
+            <h4 className="font-serif text-lg text-white mb-3">Services</h4>
+            <ul className="space-y-2">
               {services.slice(0, 8).map((s) => (
                 <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`} className="text-sm text-navy-300 hover:text-primary-400 transition-colors">
+                  <Link
+                    to={`/services/${s.slug}`}
+                    className="text-sm text-white/80 hover:text-brand-greenLight"
+                  >
                     {s.title}
                   </Link>
                 </li>
@@ -64,27 +83,32 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wide">Contact</h4>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-primary-400 mt-0.5 shrink-0" />
-                <span className="text-navy-300">{siteConfig.address.full}</span>
+            <h4 className="font-serif text-lg text-white mb-3">Contact</h4>
+            <ul className="space-y-2.5 text-sm text-white/85">
+              <li className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-brand-green mt-0.5 shrink-0" />
+                <span>{siteConfig.address.full}</span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-primary-400 shrink-0" />
-                <a href={`tel:${siteConfig.phoneRaw}`} className="text-navy-300 hover:text-primary-400 transition-colors">{siteConfig.phone}</a>
+              <li className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-brand-green shrink-0" />
+                <a href={`tel:${siteConfig.phoneRaw}`} className="hover:text-brand-greenLight">
+                  {siteConfig.phone}
+                </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-primary-400 shrink-0" />
-                <a href={`mailto:${siteConfig.email}`} className="text-navy-300 hover:text-primary-400 transition-colors break-all">{siteConfig.email}</a>
+              <li className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-brand-green shrink-0" />
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-brand-greenLight break-all">
+                  {siteConfig.email}
+                </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-primary-400 mt-0.5 shrink-0" />
-                <div className="text-navy-300">
+              <li className="flex items-start gap-2">
+                <Clock className="w-4 h-4 text-brand-green mt-0.5 shrink-0" />
+                <div>
                   {siteConfig.hours.map((h) => (
-                    <div key={h.day}>{h.day}: {h.time}</div>
+                    <div key={h.day}>
+                      {h.day}: {h.time}
+                    </div>
                   ))}
                 </div>
               </li>
@@ -92,15 +116,21 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-navy-800 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-navy-400">
-            © {new Date().getFullYear()} {siteConfig.legalName || "Al Amanah Medical Center"}. All rights reserved.
+        <div className="mt-10 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
+          <p>
+            © {new Date().getFullYear()} {siteConfig.legalName || 'Al Amanah Medical Center'}. All
+            rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-navy-400">
-            <Link to="/privacy-policy" className="hover:text-primary-400 transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-primary-400 transition-colors">Terms & Conditions</Link>
-            <Link to="/medical-disclaimer" className="hover:text-primary-400 transition-colors">Medical Disclaimer</Link>
+          <div className="flex flex-wrap gap-4">
+            <Link to="/privacy-policy" className="hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-white">
+              Terms & Conditions
+            </Link>
+            <Link to="/medical-disclaimer" className="hover:text-white">
+              Medical Disclaimer
+            </Link>
           </div>
         </div>
       </div>
