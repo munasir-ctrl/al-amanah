@@ -59,6 +59,27 @@ export default {
         soft: '0 2px 10px -2px rgba(25, 43, 97, 0.08)',
         card: '0 2px 14px -4px rgba(25, 43, 97, 0.08)',
         premium: '0 10px 28px -10px rgba(25, 43, 97, 0.14)',
+        glowBlue: '0 12px 32px -8px rgba(37, 64, 143, 0.35)',
+        glowGreen: '0 12px 32px -8px rgba(122, 193, 67, 0.35)',
+      },
+      animation: {
+        'float-slow': 'floatSlow 7s ease-in-out infinite',
+        'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+        'shimmer': 'shimmer 2.8s linear infinite',
+      },
+      keyframes: {
+        floatSlow: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        pulseSoft: {
+          '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+          '50%': { opacity: '0.9', transform: 'scale(1.04)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
       },
     },
   },
