@@ -105,6 +105,36 @@ export const doctors: Doctor[] = [
     expertise: ['Classical Homeopathy', 'Chronic Disease Care', 'Allergy & Respiratory Support', 'Constitutional Health Healing'],
     schedule: 'Sunday - Thursday: 10:00 AM - 4:00 PM',
   },
+  {
+    slug: 'dr-amna',
+    name: 'Dr. Amna',
+    title: 'General Practitioner', // TODO: update title
+    category: 'General Practice', // TODO: update category (or add a new one to doctorCategories)
+    image: '/Dr_Amna.jpeg',
+    qualifications: 'MBBS', // TODO: update qualifications
+    qualification: 'MBBS',
+    experience: 'X+ Years Experience', // TODO: update experience
+    languages: ['English', 'Arabic'],
+    bio: 'Dedicated medical professional providing compassionate, patient-centered care.', // TODO: update bio
+    overview: 'Dr. Amna brings dedicated clinical care focused on thorough diagnosis, personalized treatment plans, and long-term patient wellness.', // TODO: update overview
+    expertise: ['Primary Care', 'Health Assessments', 'Preventive Medicine'], // TODO: update expertise
+    schedule: 'Sunday - Thursday: 9:00 AM - 5:00 PM', // TODO: update schedule
+  },
+  {
+    slug: 'dr-najla',
+    name: 'Dr. Najla',
+    title: 'General Practitioner', // TODO: update title
+    category: 'General Practice', // TODO: update category (or add a new one to doctorCategories)
+    image: '/Dr_Najla.jpeg',
+    qualifications: 'MBBS', // TODO: update qualifications
+    qualification: 'MBBS',
+    experience: 'X+ Years Experience', // TODO: update experience
+    languages: ['English', 'Arabic'],
+    bio: 'Committed to delivering high-quality, individualized healthcare for patients of all ages.', // TODO: update bio
+    overview: 'Dr. Najla focuses on evidence-based care, accurate diagnosis, and supportive patient education to promote lasting health outcomes.', // TODO: update overview
+    expertise: ['Primary Care', 'Health Assessments', 'Preventive Medicine'], // TODO: update expertise
+    schedule: 'Sunday - Thursday: 9:00 AM - 5:00 PM', // TODO: update schedule
+  },
 ];
 
 export const doctorCategories = [
