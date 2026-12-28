@@ -2,10 +2,10 @@ export interface Doctor {
   slug: string;
   name: string;
   title: string;
-  category: string;
+  category: 'Cardiology' | 'Internal Medicine' | 'General Practice' | 'Dental' | 'Unani' | 'Homoeopathy';
   image: string;
   qualifications: string;
-  qualification: string; // for singular compatibility
+  qualification: string;
   experience: string;
   languages: string[];
   bio: string;
@@ -16,124 +16,194 @@ export interface Doctor {
 
 export const doctors: Doctor[] = [
   {
-    slug: 'dr-aboobacker',
-    name: 'Dr. Aboobacker',
+    slug: 'dr-aboobacker-nair-kunnil',
+    name: 'Dr. Aboobacker Nair Kunnil',
     title: 'Consultant Cardiologist',
     category: 'Cardiology',
     image: '/Aboobacker.jpeg',
-    qualifications: 'MD, DM - Cardiology',
-    qualification: 'MD, DM - Cardiology',
-    experience: '15+ Years of Clinical Excellence',
-    languages: ['English', 'Arabic'],
-    bio: 'Specialized in advanced cardiovascular evaluations, heart health management, and preventive cardiology care.',
-    overview: 'Dr. Aboobacker brings extensive international clinical expertise in diagnosing and managing complex cardiac disorders. Committed to patient-first preventive cardiology, he utilizes state-of-the-art diagnostics to ensure optimal heart health outcomes.',
-    expertise: ['Advanced Cardiac Evaluation', 'Preventive Cardiology', 'Hypertension Management', 'Electrocardiogram (ECG) & Echo'],
-    schedule: 'Sunday - Thursday: 9:00 AM - 2:00 PM',
+    qualifications: 'MBBS, MRCP (Dublin, Ireland)',
+    qualification: 'MBBS, MRCP (Dublin, Ireland)',
+    experience: '54 Years of Experience',
+    languages: ['English', 'Malayalam', 'Tamil', 'Hindi', 'Arabic'],
+    bio: 'Over five decades in cardiology with full in-house diagnostic testing for heart health.',
+    overview:
+      'With over five decades in cardiology, Dr. Aboobacker brings deep expertise in heart care. He assesses and manages a wide range of heart conditions, with full diagnostic tests available in-house.',
+    expertise: [
+      'Cardiology consultation',
+      'Chest pain & palpitations',
+      'Blood pressure & cholesterol',
+      'Heart failure & valve disease',
+      'Preventive cardiology',
+      'ECG · ECHO · TMT · Holter monitoring',
+    ],
+    schedule: 'Sat–Thu · Confirm shift with reception',
   },
   {
-    slug: 'dr-ibrahim',
-    name: 'Dr. Ibrahim',
+    slug: 'dr-sheharban-kochuveettil',
+    name: 'Dr. Sheharban Kochuveettil',
     title: 'Specialist – Internal Medicine',
     category: 'Internal Medicine',
-    image: '/Ibrahim.jpeg',
-    qualifications: 'MBBS, MD - Internal Medicine',
-    qualification: 'MBBS, MD - Internal Medicine',
-    experience: '12+ Years Experience',
-    languages: ['English', 'Arabic'],
-    bio: 'Expert in managing chronic conditions such as diabetes, hypertension, and complex adult internal disorders.',
-    overview: 'Dr. Ibrahim specializes in comprehensive adult primary care and chronic disease management. He focuses on personalized treatment plans for metabolic disorders, infectious diseases, and preventive wellness screenings.',
-    expertise: ['Chronic Disease Management', 'Diabetes & Endocrinology', 'Hypertension Care', 'Comprehensive Health Screenings'],
-    schedule: 'Saturday - Thursday: 10:00 AM - 6:00 PM',
+    image: '/Sheharban.jpeg',
+    qualifications: 'MBBS, DNB',
+    qualification: 'MBBS, DNB',
+    experience: '11 Years of Experience',
+    languages: ['English', 'Malayalam', 'Tamil', 'Hindi'],
+    bio: 'Adult internal medicine with a strong focus on diabetes, metabolic health, and follow-ups.',
+    overview:
+      'Dr. Sheharban specialises in diagnosing and managing adult health conditions, with a strong focus on diabetes and metabolic health. She helps patients stay on track with regular follow-ups and lifestyle advice.',
+    expertise: [
+      'Diabetes care & follow-up',
+      'Blood pressure & cholesterol',
+      'Thyroid disorders',
+      'Asthma & respiratory care',
+      'Digestive & infectious diseases',
+      'Heart risk assessment',
+      'Preventive health checks',
+    ],
+    schedule: 'Sat–Thu · Confirm shift with reception',
   },
   {
-    slug: 'dr-hussaini',
-    name: 'Dr. Hussaini',
+    slug: 'dr-boomiga-cholan',
+    name: 'Dr. Boomiga Cholan',
     title: 'General Practitioner',
     category: 'General Practice',
-    image: '/Hussaini.jpeg',
+    image: '/Boomiga.jpeg',
     qualifications: 'MBBS',
     qualification: 'MBBS',
-    experience: '8+ Years Experience',
-    languages: ['English', 'Arabic'],
-    bio: 'Providing comprehensive primary health checkups, initial diagnoses, and acute primary care treatment.',
-    overview: 'Dr. Hussaini serves as the frontline provider for acute illnesses, routine family health evaluations, and preventive healthcare guidance for patients of all ages.',
-    expertise: ['Acute Care & First Aid', 'Family Medicine', 'Routine Health Checkups', 'Preventive Vaccinations'],
-    schedule: 'Monday - Saturday: 8:00 AM - 4:00 PM',
+    experience: '4 Years of Experience',
+    languages: ['English', 'Malayalam', 'Tamil', 'Hindi'],
+    bio: 'First point of care for acute illnesses, chronic conditions, minor procedures, and ECG.',
+    overview:
+      'Dr. Boomiga is your first point of care for everyday health concerns. She treats sudden illnesses like fever and flu, and helps patients manage long-term conditions such as diabetes, high blood pressure and asthma.',
+    expertise: [
+      'Acute illness care',
+      'Chronic disease management',
+      'Wound care & suturing',
+      'Skin conditions',
+      'ECG',
+      'IV fluids & injections',
+      'Nebulization',
+    ],
+    schedule: 'Sat–Thu · Confirm shift with reception',
   },
   {
-    slug: 'dr-boomiga',
-    name: 'Dr. Boomiga',
+    slug: 'dr-juneem-kassim',
+    name: 'Dr. Juneem Kassim',
     title: 'General Dentist',
     category: 'Dental',
-    image: '/Boomiga.jpeg',
-    qualifications: 'BDS, MDS',
-    qualification: 'BDS, MDS',
-    experience: '10+ Years Experience',
-    languages: ['English', 'Arabic'],
-    bio: 'Dedicated to complete oral health, routine preventative checkups, fillings, and patient dental hygiene.',
-    overview: 'Dr. Boomiga offers comprehensive dental care, combining cosmetic dentistry and restorative procedures with gentle, patient-friendly techniques to ensure radiant smiles and oral hygiene.',
-    expertise: ['Preventive & Restorative Dentistry', 'Cosmetic Dental Procedures', 'Root Canal Therapy', 'Pediatric Dental Care'],
-    schedule: 'Sunday - Thursday: 9:00 AM - 5:00 PM',
+    image: '/Juneem.jpeg',
+    qualifications: 'BDS, MDS (Oral & Maxillofacial Pathology)',
+    qualification: 'BDS, MDS (Oral & Maxillofacial Pathology)',
+    experience: '13 Years of Experience',
+    languages: ['English', 'Malayalam', 'Tamil', 'Hindi'],
+    bio: 'General dentistry paired with specialist oral & maxillofacial pathology care.',
+    overview:
+      'Dr. Juneem combines general dentistry with specialist training in oral pathology. Alongside routine dental care, he examines and manages mouth ulcers, patches and other oral lesions.',
+    expertise: [
+      'Dental check-ups',
+      'Fillings & restorations',
+      'Scaling & gum care',
+      'Tooth pain relief',
+      'Extractions',
+      'Oral lesion evaluation',
+      'Minor oral biopsy',
+    ],
+    schedule: 'Sat–Thu · Confirm shift with reception',
   },
   {
-    slug: 'dr-juneem',
-    name: 'Dr. Juneem',
+    slug: 'dr-ibrahim-amjad-abuji',
+    name: 'Dr. Ibrahim Amjad Abuji',
+    title: 'General Dentist',
+    category: 'Dental',
+    image: '/Ibrahim.jpeg',
+    qualifications: 'BDS, MDS (Orthodontics)',
+    qualification: 'BDS, MDS (Orthodontics)',
+    experience: '7 Years of Experience',
+    languages: ['English', 'Marathi', 'Hindi'],
+    bio: 'General dental care with orthodontic training in braces, aligners, and bite alignment.',
+    overview:
+      'Dr. Ibrahim provides general dental care with specialist training in orthodontics. From braces to clear aligners, he helps patients of all ages get straighter teeth and a healthier bite.',
+    expertise: [
+      'Dental check-ups',
+      'Fixed braces',
+      'Clear aligners',
+      'Removable appliances & retainers',
+      'Crowding & spacing correction',
+      'Bite assessment',
+      'Early orthodontic care',
+    ],
+    schedule: 'Sat–Thu · Confirm shift with reception',
+  },
+  {
+    slug: 'dr-amna-lateef',
+    name: 'Dr. Amna Lateef',
+    title: 'General Dentist',
+    category: 'Dental',
+    image: '/Dr_Amna.jpeg',
+    qualifications: 'BDS',
+    qualification: 'BDS',
+    experience: '4+ Years of Experience',
+    languages: ['English', 'Hindi', 'Urdu (fluent)', 'Arabic (basic)'],
+    bio: 'Gentle preventive, restorative, root canal, crown, whitening, and denture care.',
+    overview:
+      'Dr. Amna offers complete dental care, from routine cleaning and fillings to root canals, crowns and smile makeovers, in a gentle and friendly way.',
+    expertise: [
+      'General & preventive dentistry',
+      'Root canal & re-treatment',
+      'Crowns & bridges',
+      'Teeth whitening',
+      'Scaling, polishing & gum care',
+      'Extractions',
+      'Dentures',
+    ],
+    schedule: 'Sat–Thu · Confirm shift with reception',
+  },
+  {
+    slug: 'dr-syed-hussaini',
+    name: 'Dr. Syed Hussaini',
     title: 'Unani Practitioner',
     category: 'Unani',
-    image: '/Juneem.jpeg',
+    image: '/Hussaini.jpeg',
     qualifications: 'BUMS',
     qualification: 'BUMS',
-    experience: '9+ Years Experience',
-    languages: ['English', 'Arabic'],
-    bio: 'Specialist in traditional Unani medical treatments, holistic natural remedies, and lifestyle care.',
-    overview: 'Dr. Juneem provides traditional Unani medicinal solutions, incorporating natural therapies, herbal remedies, and specialized regimen therapy to restore balanced health and vitality.',
-    expertise: ['Traditional Unani Therapies', 'Herbal & Natural Remedies', 'Regimen Therapy (Ilaj-bit-Tadbeer)', 'Holistic Wellness Consultations'],
-    schedule: 'Saturday - Thursday: 2:00 PM - 9:00 PM',
+    experience: '40 Years of Experience',
+    languages: ['English', 'Hindi', 'Telugu'],
+    bio: 'Four decades of Unani medicine including clinical Hijama (cupping therapy).',
+    overview:
+      'With 40 years of experience in Unani medicine, Dr. Syed Hussaini offers traditional care for overall health and wellness, including Hijama (cupping therapy), done in a clean, clinical setting.',
+    expertise: [
+      'Unani consultation',
+      'Hijama / Cupping therapy',
+      'Joint & muscle complaints',
+      'Digestive & respiratory complaints',
+      'Diet & lifestyle guidance',
+      'Wellness counselling',
+    ],
+    schedule: 'Sat–Thu · Confirm shift with reception',
   },
   {
-    slug: 'dr-sheharban',
-    name: 'Dr. Sheharban',
+    slug: 'dr-najla-rahmathullah',
+    name: 'Dr. Najla Rahmathullah',
     title: 'Homeopathy Practitioner',
     category: 'Homoeopathy',
-    image: '/Sheharban.jpeg',
+    image: '/Dr_Najla.jpeg',
     qualifications: 'BHMS',
     qualification: 'BHMS',
-    experience: '7+ Years Experience',
-    languages: ['English', 'Arabic'],
-    bio: 'Focused on holistic, individualized homeopathic healing solutions for chronic and acute wellness paths.',
-    overview: 'Dr. Sheharban practices classical and clinical homeopathy, tailoring gentle, root-cause healing therapies for chronic ailments, allergies, and constitutional wellness.',
-    expertise: ['Classical Homeopathy', 'Chronic Disease Care', 'Allergy & Respiratory Support', 'Constitutional Health Healing'],
-    schedule: 'Sunday - Thursday: 10:00 AM - 4:00 PM',
-  },
-  {
-    slug: 'dr-amna',
-    name: 'Dr. Amna',
-    title: 'General Practitioner', // TODO: update title
-    category: 'General Practice', // TODO: update category (or add a new one to doctorCategories)
-    image: '/Dr_Amna.jpeg',
-    qualifications: 'MBBS', // TODO: update qualifications
-    qualification: 'MBBS',
-    experience: 'X+ Years Experience', // TODO: update experience
-    languages: ['English', 'Arabic'],
-    bio: 'Dedicated medical professional providing compassionate, patient-centered care.', // TODO: update bio
-    overview: 'Dr. Amna brings dedicated clinical care focused on thorough diagnosis, personalized treatment plans, and long-term patient wellness.', // TODO: update overview
-    expertise: ['Primary Care', 'Health Assessments', 'Preventive Medicine'], // TODO: update expertise
-    schedule: 'Sunday - Thursday: 9:00 AM - 5:00 PM', // TODO: update schedule
-  },
-  {
-    slug: 'dr-najla',
-    name: 'Dr. Najla',
-    title: 'General Practitioner', // TODO: update title
-    category: 'General Practice', // TODO: update category (or add a new one to doctorCategories)
-    image: '/Dr_Najla.jpeg',
-    qualifications: 'MBBS', // TODO: update qualifications
-    qualification: 'MBBS',
-    experience: 'X+ Years Experience', // TODO: update experience
-    languages: ['English', 'Arabic'],
-    bio: 'Committed to delivering high-quality, individualized healthcare for patients of all ages.', // TODO: update bio
-    overview: 'Dr. Najla focuses on evidence-based care, accurate diagnosis, and supportive patient education to promote lasting health outcomes.', // TODO: update overview
-    expertise: ['Primary Care', 'Health Assessments', 'Preventive Medicine'], // TODO: update expertise
-    schedule: 'Sunday - Thursday: 9:00 AM - 5:00 PM', // TODO: update schedule
+    experience: '7 Years of Experience',
+    languages: ['English', 'Malayalam', 'Hindi'],
+    bio: 'Individualised homeopathic care for allergies, skin, digestion, respiratory, and women’s health.',
+    overview:
+      "Dr. Najla offers personalised homeopathic care, taking time to understand each patient as a whole. She supports patients with allergies, skin, digestive and respiratory complaints, and with women's health.",
+    expertise: [
+      'Homeopathic consultation',
+      'Allergies',
+      'Skin complaints',
+      'Digestive & respiratory complaints',
+      'Hair loss',
+      "Women's health & wellness",
+      'Lifestyle counselling',
+    ],
+    schedule: 'Sat–Thu · Confirm shift with reception',
   },
 ];
 

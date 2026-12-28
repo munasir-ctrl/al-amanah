@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Calendar, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { navLinks, siteConfig } from '@/data/siteConfig';
 import { buildWhatsAppUrl, whatsappMessages } from '@/lib/whatsapp';
 
@@ -10,8 +10,9 @@ export function Header() {
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 14);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -29,57 +30,120 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-200 ${
-          scrolled ? 'shadow-premium' : 'border-b border-slate-200/80'
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#060d1f]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_14px_40px_-22px_rgba(0,0,0,0.75)]'
+            : 'bg-[#060d1f]/70 backdrop-blur-md border-b border-white/[0.06]'
         }`}
       >
-        <div className="h-1 bg-gradient-to-r from-brand-green via-brand-greenDark to-brand-blue" />
-
-        {/* Top Brand & Utility Row */}
-        <div className="container-app h-[60px] sm:h-[68px] flex items-center justify-between gap-3">
-          <Link to="/" className="flex items-center shrink-0 focus:outline-none">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+          {/* Logo Pill (preserves cobalt/lime mark contrast over obsidian) */}
+          <Link
+            to="/"
+            className="inline-flex items-center shrink-0 rounded-xl bg-[#f5f4f0] px-3 py-1.5 ring-1 ring-white/15 focus:outline-none"
+          >
             <img
               src="/logo.png"
               alt={siteConfig.name || 'Al Amanah Medical Center'}
-              className="h-10 sm:h-12 w-auto object-contain"
+              className="h-7 sm:h-8 w-auto object-contain"
             />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-4 text-xs font-semibold">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const active =
+                location.pathname === link.path ||
+                (link.path !== '/' && location.pathname.startsWith(link.path));
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`relative px-3.5 py-2 rounded-full text-xs font-medium tracking-wide transition-colors ${
+                    active
+                      ? 'bg-white/12 text-[#b6f27e] ring-1 ring-[#b6f27e]/30'
+                      : 'text-white/75 hover:text-white hover:bg-white/[0.06]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Desktop Actions */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <a
               href={`tel:${siteConfig.phoneRaw}`}
-              className="flex items-center gap-1.5 text-brand-blue hover:text-brand-greenDark transition-colors"
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 text-xs font-medium text-white/85 hover:border-[#b6f27e]/50 hover:text-white transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-brand-green" />
+              <Phone className="w-3.5 h-3.5 text-[#7ac143]" />
               <span>{siteConfig.phone}</span>
             </a>
+
             <a
               href={buildWhatsAppUrl(whatsappMessages.general)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-whatsapp py-2 px-3.5 text-xs"
+              aria-label="WhatsApp"
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-full border border-[#7ac143]/40 bg-[#7ac143]/15 px-3.5 text-xs font-semibold text-[#b6f27e] hover:bg-[#7ac143] hover:text-[#060d1f] transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>WhatsApp</span>
             </a>
-            <Link to="/book" className="btn btn-accent py-2 px-4 text-xs">
-              Book Now
+
+            <Link
+              to="/book"
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-full bg-[#7ac143] px-4 text-xs font-semibold text-[#060d1f] hover:bg-[#b6f27e] active:scale-[0.98] transition-all"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Book Now</span>
             </Link>
           </div>
 
+          {/* Mobile Menu Trigger */}
           <button
+            type="button"
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden p-2 rounded-lg text-brand-blue hover:bg-brand-blueLight transition-colors"
+            className="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white hover:border-[#b6f27e]/60 active:scale-95 transition-all"
             aria-label="Open menu"
           >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-5 h-5" />
           </button>
         </div>
+      </header>
 
-        {/* Desktop Nav Strip */}
-        <div className="hidden lg:block border-t border-slate-100 bg-slate-50/70">
-          <div className="container-app h-11 flex items-center justify-between">
-            <nav className="flex items-center gap-1">
+      {/* Mobile Atelier Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <div
+            className="fixed inset-0 bg-[#040814]/75 backdrop-blur-sm"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="fixed inset-y-0 right-0 w-[86%] max-w-sm bg-[#060d1f] text-white border-l border-white/10 shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between px-5 h-16 border-b border-white/10">
+              <Link
+                to="/"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center rounded-xl bg-[#f5f4f0] px-3 py-1.5"
+              >
+                <img
+                  src="/logo.png"
+                  alt={siteConfig.name || 'Al Amanah Medical Center'}
+                  className="h-7 w-auto object-contain"
+                />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="min-h-[42px] min-w-[42px] inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white/85 hover:text-white"
+                aria-label="Close menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto px-4 py-5 space-y-1">
               {navLinks.map((link) => {
                 const active =
                   location.pathname === link.path ||
@@ -88,81 +152,45 @@ export function Header() {
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+                    className={`flex items-center justify-between px-4 py-3.5 rounded-2xl text-sm font-medium transition-colors ${
                       active
-                        ? 'bg-brand-blue text-white'
-                        : 'text-slate-700 hover:text-brand-blue hover:bg-white'
+                        ? 'bg-[#7ac143]/15 text-[#b6f27e] border border-[#7ac143]/35'
+                        : 'text-white/80 hover:bg-white/[0.05] hover:text-white'
                     }`}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="w-4 h-4 opacity-60" />
                   </Link>
                 );
               })}
             </nav>
-            <span className="text-[11px] font-medium text-slate-500">
-              Sharjah • Est. {siteConfig.established}
-            </span>
-          </div>
-        </div>
-      </header>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
-          <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="fixed right-0 top-0 bottom-0 w-[85%] max-w-sm bg-white shadow-2xl animate-slide-in flex flex-col">
-            <div className="flex items-center justify-between px-4 h-16 border-b border-slate-100">
-              <img
-                src="/logo.png"
-                alt={siteConfig.name || 'Al Amanah Medical Center'}
-                className="h-10 w-auto object-contain"
-              />
-              <button
-                onClick={() => setMobileOpen(false)}
-                className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
-                aria-label="Close menu"
+            <div className="p-4 border-t border-white/10 space-y-2.5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+              <Link
+                to="/book"
+                className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#7ac143] text-sm font-semibold text-[#060d1f] active:scale-[0.98]"
               >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-
-            <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-              {navLinks.map((link) => {
-                const active = location.pathname === link.path;
-                return (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className={`block px-4 py-3 rounded-lg text-sm font-semibold ${
-                      active
-                        ? 'bg-brand-blueLight text-brand-blue'
-                        : 'text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="p-4 border-t border-slate-100 space-y-2">
-              <Link to="/book" className="btn btn-accent w-full">
+                <Calendar className="w-4 h-4" />
                 Book Appointment
               </Link>
-              <a
-                href={buildWhatsAppUrl(whatsappMessages.general)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-whatsapp w-full"
-              >
-                <MessageCircle className="w-4 h-4" /> WhatsApp
-              </a>
-              <a href={`tel:${siteConfig.phoneRaw}`} className="btn btn-outline w-full">
-                <Phone className="w-4 h-4" /> {siteConfig.phone}
-              </a>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={buildWhatsAppUrl(whatsappMessages.general)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full border border-[#7ac143]/40 bg-[#7ac143]/15 text-xs font-semibold text-[#b6f27e]"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  WhatsApp
+                </a>
+                <a
+                  href={`tel:${siteConfig.phoneRaw}`}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] text-xs font-medium text-white"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#7ac143]" />
+                  Call
+                </a>
+              </div>
             </div>
           </div>
         </div>

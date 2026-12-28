@@ -4,36 +4,58 @@ interface LogoProps {
   compact?: boolean;
   /** Path to your logo image file, e.g., "/logo.png" */
   logoSrc?: string;
+  /** Surface variant: dark obsidian header/footer or light gallery surfaces */
+  tone?: 'dark' | 'light';
 }
 
-export function Logo({ compact = false, logoSrc = '/logo.png' }: LogoProps) {
+export function Logo({
+  compact = false,
+  logoSrc = '/logo.png',
+  tone = 'dark',
+}: LogoProps) {
+  const isDark = tone === 'dark';
+
   return (
-    <Link 
-      to="/" 
-      className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg p-0.5" 
+    <Link
+      to="/"
+      className="group inline-flex items-center gap-2.5 rounded-2xl p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7ac143]"
       aria-label="Al Amanah Medical Center home"
     >
-      {/* Brand Icon or Image Container */}
-      <div className={`flex items-center justify-center rounded-xl overflow-hidden transition-transform group-hover:scale-105 shrink-0 ${
-        logoSrc ? 'bg-white shadow-sm border border-slate-100 p-1' : 'bg-gradient-to-br from-primary-600 to-primary-800 text-white font-bold shadow-sm'
-      } ${compact ? 'w-9 h-9' : 'w-10 h-10'}`}>
+      {/* Brand Mark Container */}
+      <div
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-[1.03] ${
+          logoSrc
+            ? isDark
+              ? 'bg-[#f5f4f0] p-1 ring-1 ring-white/15 shadow-[0_8px_24px_-10px_rgba(0,0,0,0.6)]'
+              : 'bg-white p-1 ring-1 ring-[#060d1f]/12 shadow-[0_6px_18px_-10px_rgba(6,13,31,0.25)]'
+            : 'bg-gradient-to-br from-[#25408f] via-[#0b1736] to-[#060d1f] text-[#b6f27e] font-medium ring-1 ring-white/15'
+        } ${compact ? 'h-9 w-9' : 'h-10 w-10 sm:h-11 sm:w-11'}`}
+      >
         {logoSrc ? (
-          <img 
-            src={logoSrc} 
-            alt="Al Amanah Medical Center Logo" 
-            className="w-full h-full object-contain" 
+          <img
+            src={logoSrc}
+            alt="Al Amanah Medical Center Logo"
+            className="h-full w-full object-contain"
           />
         ) : (
-          <span className={`font-sans ${compact ? 'text-base' : 'text-lg'}`}>A</span>
+          <span className={compact ? 'text-sm' : 'text-base'}>A</span>
         )}
       </div>
 
-      {/* Brand Text */}
-      <div className="flex flex-col leading-tight">
-        <span className={`font-bold text-slate-900 tracking-tight ${compact ? 'text-sm' : 'text-base'}`}>
+      {/* Atelier Wordmark */}
+      <div className="flex flex-col leading-none">
+        <span
+          className={`font-medium tracking-[-0.02em] transition-colors ${
+            compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'
+          } ${isDark ? 'text-white' : 'text-[#060d1f]'}`}
+        >
           AL AMANAH
         </span>
-        <span className={`text-primary-600 font-semibold ${compact ? 'text-[10px]' : 'text-xs'} tracking-wider uppercase`}>
+        <span
+          className={`mt-1 font-semibold uppercase tracking-[0.2em] ${
+            compact ? 'text-[9px]' : 'text-[10px]'
+          } ${isDark ? 'text-[#b6f27e]' : 'text-[#25408f]'}`}
+        >
           Medical Center
         </span>
       </div>
