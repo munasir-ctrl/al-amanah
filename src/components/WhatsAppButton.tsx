@@ -1,9 +1,17 @@
 import { Calendar, Mail, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '@/data/siteConfig';
-import { buildWhatsAppUrl, whatsappMessages } from '@/lib/whatsapp';
+import { whatsappMessages } from '@/lib/whatsapp';
+
+const WHATSAPP_NUMBER = '971541442899';
+
+function getWhatsAppHref(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export function WhatsAppButton() {
+  const whatsappHref = getWhatsAppHref(whatsappMessages.general);
+
   return (
     <>
       {/* Desktop Edge Enquiry Tab */}
@@ -21,10 +29,10 @@ export function WhatsAppButton() {
 
       {/* Desktop Floating WhatsApp Capsule */}
       <a
-        href={buildWhatsAppUrl(whatsappMessages.general)}
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label="Chat on WhatsApp (+971 54 144 2899)"
         className="group fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full border border-[#7ac143]/50 bg-[#060d1f]/95 p-3.5 text-[#b6f27e] backdrop-blur-xl shadow-[0_18px_44px_-14px_rgba(0,0,0,0.8)] hover:bg-[#7ac143] hover:text-[#060d1f] active:scale-95 transition-all"
       >
         <MessageCircle className="h-5 w-5 shrink-0" />
@@ -37,6 +45,8 @@ export function WhatsAppButton() {
 }
 
 export function MobileStickyBar() {
+  const whatsappHref = getWhatsAppHref(whatsappMessages.general);
+
   return (
     <div
       role="region"
@@ -53,9 +63,10 @@ export function MobileStickyBar() {
         </a>
 
         <a
-          href={buildWhatsAppUrl(whatsappMessages.general)}
+          href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp (+971 54 144 2899)"
           className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full border border-[#7ac143]/45 bg-[#7ac143]/15 text-xs font-semibold text-[#b6f27e] hover:bg-[#7ac143] hover:text-[#060d1f] active:scale-95 transition-all"
         >
           <MessageCircle className="h-3.5 w-3.5" />

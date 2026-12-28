@@ -7,19 +7,15 @@ interface WhatsAppBookingToggleProps {
   variant?: 'gallery' | 'obsidian';
 }
 
-const DENTAL_PHONE_DISPLAY = '056 467 1652';
-const DENTAL_PHONE_RAW = '971564671652';
+const WHATSAPP_DISPLAY = '+971 54 144 2899';
+const WHATSAPP_RAW = '971541442899';
 
 export function WhatsAppBookingToggle({ variant = 'gallery' }: WhatsAppBookingToggleProps) {
   const [department, setDepartment] = useState<'general' | 'dental'>('general');
   const isObsidian = variant === 'obsidian';
-
   const isDental = department === 'dental';
-  const currentNumber = isDental ? DENTAL_PHONE_DISPLAY : siteConfig.phone;
-  const telHref = isDental ? `tel:${DENTAL_PHONE_RAW}` : `tel:${siteConfig.phoneRaw}`;
 
   const whatsappUrl = buildWhatsAppUrl(
-    department,
     isDental ? whatsappMessages.dental : whatsappMessages.general
   );
 
@@ -106,12 +102,12 @@ export function WhatsAppBookingToggle({ variant = 'gallery' }: WhatsAppBookingTo
       >
         <MessageCircle className="h-4 w-4 shrink-0" />
         <span className="truncate">
-          Chat {isDental ? 'Dental' : 'Medical'} &middot; {currentNumber}
+          Chat {isDental ? 'Dental' : 'Medical'} &middot; {WHATSAPP_DISPLAY}
         </span>
         <ArrowUpRight className="h-4 w-4 shrink-0" />
       </a>
 
-      {/* Direct Call References */}
+      {/* Direct Call & WhatsApp Reference */}
       <div
         className={`mt-4 grid grid-cols-2 gap-2 border-t pt-4 text-xs ${
           isObsidian ? 'border-white/10' : 'border-[#060d1f]/10'
@@ -126,19 +122,21 @@ export function WhatsAppBookingToggle({ variant = 'gallery' }: WhatsAppBookingTo
           }`}
         >
           <Phone className="h-3.5 w-3.5 text-[#7ac143] shrink-0" />
-          <span className="truncate">{siteConfig.phone}</span>
+          <span className="truncate">Call {siteConfig.phone}</span>
         </a>
 
         <a
-          href={telHref}
+          href={`https://wa.me/${WHATSAPP_RAW}`}
+          target="_blank"
+          rel="noopener noreferrer"
           className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full px-3 transition-colors ${
             isObsidian
               ? 'border border-white/12 bg-white/[0.04] text-white/80 hover:border-[#b6f27e]/50 hover:text-white'
               : 'border border-[#060d1f]/12 bg-[#f5f4f0] text-[#060d1f]/80 hover:border-[#25408f]/40'
           }`}
         >
-          <Smile className="h-3.5 w-3.5 text-[#25408f] shrink-0" />
-          <span className="truncate">{DENTAL_PHONE_DISPLAY}</span>
+          <MessageCircle className="h-3.5 w-3.5 text-[#7ac143] shrink-0" />
+          <span className="truncate">{WHATSAPP_DISPLAY}</span>
         </a>
       </div>
     </div>
