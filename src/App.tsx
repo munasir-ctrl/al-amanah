@@ -70,12 +70,29 @@ function ScrollManager() {
 
   useEffect(() => {
     if (hash) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+      const id = decodeURIComponent(hash.slice(1));
+      let attempts = 0;
+      let timerId: number | undefined;
+
+      const tryScroll = () => {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        attempts += 1;
+        if (attempts < 8) {
+          timerId = window.setTimeout(tryScroll, 80);
+        }
+      };
+
+      const rafId = window.requestAnimationFrame(tryScroll);
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        if (timerId !== undefined) window.clearTimeout(timerId);
+      };
     }
+
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [pathname, search, hash]);
 
@@ -84,8 +101,8 @@ function ScrollManager() {
 
 function RouteFallback() {
   return (
-    <div className="min-h-[60svh] flex items-center justify-center bg-[#f5f4f0] px-4 text-[#060d1f]">
-      <div className="inline-flex items-center gap-3 rounded-full border border-[#060d1f]/10 bg-white px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] shadow-[0_12px_30px_-18px_rgba(6,13,31,0.3)]">
+    <div className="flex min-h-[65svh] items-center justify-center bg-[#060d1f] px-4 text-white">
+      <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#0d1b3e]/90 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#b6f27e] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.75)]">
         <span className="h-2 w-2 rounded-full bg-[#7ac143] animate-pulse" />
         <span>Loading Atelier</span>
       </div>

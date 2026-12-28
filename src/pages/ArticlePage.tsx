@@ -1,239 +1,214 @@
-import { useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { useMemo } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Calendar, Clock, MessageCircle, Share2 } from 'lucide-react';
 import { SEO } from '@/components/SEO';
-import { articles } from '@/data/articles';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Clock,
-  MapPin,
-  Phone,
-  MessageCircle,
-  Sparkles,
-  HeartPulse,
-} from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
-import { buildWhatsAppUrl, whatsappMessages } from '@/lib/whatsapp';
-import { NotFoundPage } from './LegalPages';
+import { healthArticles, type HealthArticle } from '@/data/healthGuide';
+import { whatsappMessages } from '@/lib/whatsapp';
+
+const WHATSAPP_NUMBER = '971541442899';
+const WHATSAPP_DISPLAY = '+971 54 144 2899';
+
+function getWhatsAppHref(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export function ArticlePage() {
-  const { slug } = useParams();
+  const { slug } = useParams<{ slug: string }>();
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [slug]);
+  const articles = useMemo<HealthArticle[]>(
+    () => (Array.isArray(healthArticles) ? healthArticles : []),
+    []
+  );
 
-  const article = articles.find((a) => a.slug === slug);
+  const article = useMemo(
+    () => articles.find((item) => item.slug === slug) ?? articles[0],
+    [articles, slug]
+  );
+
+  const relatedArticles = useMemo(
+    () => articles.filter((item) => item.slug !== article?.slug).slice(0, 3),
+    [articles, article?.slug]
+  );
+
+  const whatsappHref = getWhatsAppHref(
+    whatsappMessages?.general ??
+      `Hello Al Amanah Medical Center, I have a question about: ${article?.title ?? 'health care'}.`
+  );
+
+  const handleShare = async () => {
+    if (typeof window === 'undefined') return;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: article?.title ?? 'Al Amanah Health Guide',
+          url: window.location.href,
+        });
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+      }
+    } catch {
+      // Ignore user-cancelled share sheets
+    }
+  };
 
   if (!article) {
-    return <NotFoundPage />;
+    return (
+      <section className="bg-[#f5f4f0] py-24 text-[#060d1f]">
+        <div className="mx-auto max-w-2xl px-4 text-center sm:px-8">
+          <h1 className="text-3xl font-normal tracking-tight">Article not found</h1>
+          <p className="mt-3 text-sm text-[#060d1f]/70">
+            The requested health guide could not be located.
+          </p>
+          <Link
+            to="/health-guide"
+            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#060d1f] px-6 py-3 text-xs font-semibold text-white hover:bg-[#25408f]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to Health Guide</span>
+          </Link>
+        </div>
+      </section>
+    );
   }
 
-  const categoryLabel = article.category || 'General Health';
-  const paragraphs = (article.content || '')
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-
-  const relatedArticles = articles
-    .filter((a) => a.slug !== article.slug)
-    .slice(0, 2);
-
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
-    name: article.title,
-    description: article.excerpt,
-    about: {
-      '@type': 'MedicalSpecialty',
-      name: categoryLabel,
-    },
-    publisher: {
-      '@type': 'MedicalOrganization',
-      name: siteConfig.name,
-      address: siteConfig.address.full,
-    },
-  };
+  const paragraphs = Array.isArray(article.content)
+    ? article.content
+    : article.excerpt
+      ? [article.excerpt]
+      : [];
 
   return (
     <>
       <SEO
-        title={`${article.title} — Al Amanah Medical Center Sharjah`}
-        description={article.excerpt}
+        title={`${article.title} — Health Guide | Al Amanah Medical Center`}
+        description={article.excerpt ?? article.title}
         canonical={`/health-guide/${article.slug}`}
-        structuredData={articleSchema}
       />
 
-      {/* Breadcrumb Navigation */}
-      <div className="bg-brand-blueLight/60 border-b border-slate-200/70 py-3.5">
-        <div className="container-app flex items-center justify-between gap-4">
-          <Link
-            to="/health-guide"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-greenDark transition-colors group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            Back to Health Guide
-          </Link>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-            <HeartPulse className="w-3.5 h-3.5 text-brand-greenDark" />
-            Al Amanah Editorial
-          </span>
-        </div>
-      </div>
+      <article className="bg-[#f5f4f0] text-[#060d1f]">
+        {/* Header */}
+        <section className="atelier-hero-bg relative overflow-x-clip border-b border-white/10 py-16 text-white sm:py-24">
+          <div className="atelier-grid-line pointer-events-none absolute inset-0 opacity-60" />
+          <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-8">
+            <Link
+              to="/health-guide"
+              className="mb-6 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-[#b6f27e] hover:border-[#b6f27e]/60"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Health Guide</span>
+            </Link>
 
-      {/* Article Content Section */}
-      <main className="relative overflow-hidden py-12 sm:py-16 md:py-20 bg-gradient-to-b from-white via-white to-slate-50/70">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-brand-green/10 blur-3xl" />
-
-        <motion.article
-          key={article.slug}
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="container-app max-w-3xl relative"
-        >
-          {/* Header Meta */}
-          <header className="mb-9 pb-8 border-b border-slate-200/80">
-            <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-500 mb-5 font-medium flex-wrap">
-              <span className="clinic-badge">
-                <Sparkles className="w-3 h-3 text-brand-greenDark" />
-                {categoryLabel}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-brand-blue/70" />
-                {article.readTime || '3 min read'}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-brand-blue/70" />
-                {article.date || 'Sharjah Medical Update'}
-              </span>
+            <div className="mb-4 flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
+              {article.category ? (
+                <span className="rounded-full bg-[#7ac143]/15 px-3 py-1 text-[#b6f27e]">
+                  {article.category}
+                </span>
+              ) : null}
+              {article.readTime ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-[#7ac143]" />
+                  {article.readTime}
+                </span>
+              ) : null}
+              {article.date ? <span>{article.date}</span> : null}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-[2.75rem] font-semibold text-brand-blue tracking-tight leading-[1.15] mb-5">
+            <h1 className="text-3xl font-normal leading-[1.08] tracking-[-0.03em] sm:text-5xl">
               {article.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-              {article.excerpt}
-            </p>
-          </header>
-
-          {/* Body Content */}
-          <div className="max-w-none text-sm sm:text-base text-slate-700 leading-relaxed space-y-6">
-            {paragraphs.map((text, index) => (
-              <p
-                key={index}
-                className={
-                  index === 0
-                    ? 'first-letter:text-5xl first-letter:font-serif first-letter:font-semibold first-letter:text-brand-blue first-letter:mr-2.5 first-letter:float-left first-letter:leading-none'
-                    : undefined
-                }
-              >
-                {text}
+            {article.excerpt ? (
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+                {article.excerpt}
               </p>
-            ))}
-
-            <h2 className="text-2xl sm:text-3xl font-semibold text-brand-blue pt-4">
-              Professional Care at Al Amanah Medical Center, Sharjah
-            </h2>
-            <p>
-              If you or a loved one are experiencing symptoms related to{' '}
-              <span className="font-semibold text-brand-blue">{categoryLabel.toLowerCase()}</span>
-              , early clinical consultation ensures effective management and lasting relief. Located
-              conveniently at {siteConfig.address.full}, our medical team is equipped to provide
-              comprehensive, patient-centered diagnostics and treatment plans.
-            </p>
-
-            <div className="relative overflow-hidden bg-gradient-to-r from-brand-blueLight/80 to-brand-greenLight/50 border-l-4 border-brand-green p-6 rounded-r-2xl my-8 shadow-soft">
-              <h3 className="text-lg font-semibold text-brand-blue mb-1.5 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-brand-greenDark" />
-                Visit Our Center in Sharjah
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {siteConfig.address.full} &bull; Open Saturday to Thursday. Walk-ins welcome or book
-                your consultation directly.
-              </p>
-            </div>
+            ) : null}
           </div>
+        </section>
 
-          {/* Local Geo-Targeted Consultation CTA Banner */}
-          <div className="relative overflow-hidden mt-12 pt-8 border-t border-slate-200/70 text-center bg-gradient-to-br from-navy-950 via-brand-blue to-navy-900 text-white rounded-3xl p-7 sm:p-10 shadow-premium">
-            <div className="pointer-events-none absolute -bottom-16 -right-16 h-56 w-56 rounded-full bg-brand-green/20 blur-3xl" />
-            <div className="relative">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-2.5">
-                Ready to Consult a Specialist?
-              </h2>
-              <p className="text-xs sm:text-sm text-white/80 mb-7 max-w-lg mx-auto leading-relaxed">
-                Speak directly with our practitioners or book your appointment today via WhatsApp or
-                phone.
-              </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-3">
-                <a
-                  href={buildWhatsAppUrl(whatsappMessages.general)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp justify-center text-xs sm:text-sm py-3.5 px-7"
-                >
-                  <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
-                </a>
-                <a
-                  href={`tel:${siteConfig.phoneRaw}`}
-                  className="btn btn-accent btn-sheen justify-center text-xs sm:text-sm py-3.5 px-7"
-                >
-                  <Phone className="w-4 h-4" /> Call: {siteConfig.phone}
-                </a>
-                <Link
-                  to="/book"
-                  className="btn bg-white text-brand-blue hover:bg-brand-blueLight justify-center text-xs sm:text-sm py-3.5 px-6"
-                >
-                  Book Online
-                </Link>
+        {/* Body */}
+        <section className="py-14 sm:py-20">
+          <div className="mx-auto max-w-3xl px-4 sm:px-8">
+            {article.image ? (
+              <div className="mb-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-[#0d1b3e] ring-1 ring-[#060d1f]/10">
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="h-full w-full object-cover"
+                  loading="eager"
+                />
               </div>
-            </div>
-          </div>
+            ) : null}
 
-          {/* Related Articles */}
-          {relatedArticles.length > 0 && (
-            <section className="mt-14 pt-10 border-t border-slate-200/80">
-              <div className="flex items-center justify-between mb-5">
-                <h2 className="text-xl sm:text-2xl font-semibold text-brand-blue">
-                  More From Health Guide
-                </h2>
-                <Link
-                  to="/health-guide"
-                  className="text-xs font-bold uppercase tracking-wider text-brand-greenDark hover:underline"
-                >
-                  View All
-                </Link>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {relatedArticles.map((item) => (
+            <div className="space-y-5 rounded-[1.75rem] bg-white p-6 ring-1 ring-[#060d1f]/10 sm:p-10">
+              {paragraphs.map((text, idx) => (
+                <p key={idx} className="text-base leading-relaxed text-[#060d1f]/85">
+                  {text}
+                </p>
+              ))}
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#060d1f]/10 pt-6">
+                <div className="flex flex-wrap gap-3">
                   <Link
-                    key={item.slug}
-                    to={`/health-guide/${item.slug}`}
-                    className="clinic-card p-5 flex flex-col justify-between group"
+                    to="/book"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#7ac143] px-6 py-2.5 text-xs font-semibold text-[#060d1f] hover:bg-[#b6f27e]"
                   >
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-brand-greenDark">
-                        {item.category || 'General Health'}
-                      </span>
-                      <h3 className="font-serif text-lg text-brand-blue group-hover:text-brand-greenDark transition-colors mt-1 mb-2 line-clamp-2">
+                    <Calendar className="h-4 w-4" />
+                    <span>Book Consultation</span>
+                  </Link>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ask on WhatsApp (${WHATSAPP_DISPLAY})`}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#060d1f] px-5 py-2.5 text-xs font-semibold text-[#b6f27e] hover:bg-[#25408f] hover:text-white"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>WhatsApp Desk</span>
+                  </a>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#060d1f]/15 px-4 py-2 text-xs font-medium text-[#060d1f]/80 hover:border-[#25408f]"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  <span>Share</span>
+                </button>
+              </div>
+            </div>
+
+            {relatedArticles.length > 0 ? (
+              <div className="mt-14">
+                <h2 className="mb-5 text-xl font-normal tracking-tight text-[#060d1f]">
+                  More from Health Guide
+                </h2>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {relatedArticles.map((item) => (
+                    <Link
+                      key={item.slug}
+                      to={`/health-guide/${item.slug}`}
+                      className="group rounded-2xl bg-white p-5 ring-1 ring-[#060d1f]/10 transition-all hover:ring-[#25408f]/40"
+                    >
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#25408f]">
+                        {item.category ?? 'Wellness'}
+                      </p>
+                      <h3 className="mt-2 text-sm font-semibold leading-snug text-[#060d1f] group-hover:text-[#25408f]">
                         {item.title}
                       </h3>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-blue">
-                      Read article{' '}
-                      <ArrowRight className="w-3.5 h-3.5 text-brand-green transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </Link>
-                ))}
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#060d1f]/70">
+                        Read <ArrowRight className="h-3.5 w-3.5 text-[#7ac143]" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </section>
-          )}
-        </motion.article>
-      </main>
+            ) : null}
+          </div>
+        </section>
+      </article>
     </>
   );
 }
+
+export default ArticlePage;
