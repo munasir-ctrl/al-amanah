@@ -1,8 +1,20 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Calendar, Clock, MessageCircle, Share2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Check,
+  Clock,
+  MessageCircle,
+  Share2,
+} from 'lucide-react';
 import { SEO } from '@/components/SEO';
-import { healthArticles, type HealthArticle } from '@/data/healthGuide';
+import {
+  articles as healthArticles,
+  getArticleBySlug,
+  type Article as HealthArticle,
+} from '@/data/healthGuide';
 import { whatsappMessages } from '@/lib/whatsapp';
 
 const WHATSAPP_NUMBER = '971541442899';
@@ -14,6 +26,7 @@ function getWhatsAppHref(message: string): string {
 
 export function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();
+  const [copied, setCopied] = useState(false);
 
   const articles = useMemo<HealthArticle[]>(
     () => (Array.isArray(healthArticles) ? healthArticles : []),
@@ -21,7 +34,7 @@ export function ArticlePage() {
   );
 
   const article = useMemo(
-    () => articles.find((item) => item.slug === slug) ?? articles[0],
+    () => (slug ? getArticleBySlug(slug) : undefined) ?? articles[0],
     [articles, slug]
   );
 
@@ -45,6 +58,8 @@ export function ArticlePage() {
         });
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(window.location.href);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
       }
     } catch {
       // Ignore user-cancelled share sheets
@@ -135,6 +150,7 @@ export function ArticlePage() {
                   alt={article.title}
                   className="h-full w-full object-cover"
                   loading="eager"
+                  decoding="async"
                 />
               </div>
             ) : null}
@@ -172,8 +188,17 @@ export function ArticlePage() {
                   onClick={handleShare}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#060d1f]/15 px-4 py-2 text-xs font-medium text-[#060d1f]/80 hover:border-[#25408f]"
                 >
-                  <Share2 className="h-3.5 w-3.5" />
-                  <span>Share</span>
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#7ac143]" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-3.5 w-3.5" />
+                      <span>Share</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>
