@@ -40,7 +40,7 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 active:scale-[0.98];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 active:scale-[0.98];
   }
 
   .btn-primary {
@@ -56,11 +56,20 @@
   }
 
   .btn-whatsapp {
-    @apply bg-[#25D366] text-white hover:brightness-105;
+    @apply border border-[#7ac143]/50 bg-[#060d1f] text-[#b6f27e] hover:bg-[#7ac143] hover:text-[#060d1f];
   }
 
   .btn-sheen {
     @apply relative overflow-hidden;
+  }
+
+  .btn-sheen::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out;
+  }
+
+  .btn-sheen:hover::after {
+    transform: translateX(340%);
   }
 }
 
@@ -84,5 +93,21 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  .swipe-track {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-sheen::after {
+    display: none;
   }
 }

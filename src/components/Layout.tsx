@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { WhatsAppButton, MobileStickyBar } from './WhatsAppButton';
@@ -10,19 +11,25 @@ export function Layout() {
   useScrollToTop();
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[#f5f4f0] text-[#060d1f] overflow-x-clip selection:bg-[#7ac143]/30 selection:text-[#060d1f]">
+    <div className="relative flex min-h-[100dvh] flex-col overflow-x-clip bg-[#060d1f] text-[#060d1f] selection:bg-[#7ac143]/30 selection:text-[#060d1f]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-[#7ac143] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#060d1f]"
+        className="sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:not-sr-only focus:rounded-full focus:bg-[#7ac143] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#060d1f]"
       >
         Skip to content
       </a>
 
       <Header />
 
-      <main id="main-content" className="flex-1 pt-16 sm:pt-[72px]">
+      <motion.main
+        id="main-content"
+        initial={{ opacity: 0.96 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="flex-1 bg-[#f5f4f0] pt-16 sm:pt-[72px]"
+      >
         <Outlet />
-      </main>
+      </motion.main>
 
       <Footer />
 
@@ -31,7 +38,6 @@ export function Layout() {
       </div>
 
       <MobileStickyBar />
-      <div className="h-16 lg:hidden" aria-hidden="true" />
     </div>
   );
 }
