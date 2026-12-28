@@ -12,7 +12,14 @@ import { SEO } from '@/components/SEO';
 import { siteConfig } from '@/data/siteConfig';
 import { services, serviceCategories } from '@/data/services';
 import { doctors } from '@/data/doctors';
-import { buildWhatsAppUrl, whatsappMessages } from '@/lib/whatsapp';
+import { whatsappMessages } from '@/lib/whatsapp';
+
+const WHATSAPP_NUMBER = '971541442899';
+const WHATSAPP_DISPLAY = '+971 54 144 2899';
+
+function getWhatsAppHref(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 const disciplines = [
   'Cardiology',
@@ -25,6 +32,7 @@ const disciplines = [
 
 export function HomePage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const whatsappHref = getWhatsAppHref(whatsappMessages.general);
 
   const visibleServices = useMemo(() => {
     const list =
@@ -103,9 +111,10 @@ export function HomePage() {
 
                 <div className="grid grid-cols-2 sm:flex gap-3">
                   <a
-                    href={buildWhatsAppUrl(whatsappMessages.general)}
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`WhatsApp (${WHATSAPP_DISPLAY})`}
                     className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-5 py-3 text-xs sm:text-sm font-medium text-white backdrop-blur active:scale-[0.98] hover:border-[#b6f27e]/60 transition-all"
                   >
                     <MessageCircle className="w-4 h-4 text-[#b6f27e] shrink-0" />
@@ -123,7 +132,7 @@ export function HomePage() {
               </motion.div>
             </div>
 
-            {/* Right Monolith Visual (compact on mobile so CTA stays above fold) */}
+            {/* Right Monolith Visual */}
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -132,14 +141,16 @@ export function HomePage() {
             >
               <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] border border-white/15 bg-[#0d1b3e]">
                 <img
-                  src="/images/clinic-reception.jpg"
+                  src="/amanah.png"
                   alt="Al Amanah Medical Center Sharjah"
-                  className="h-full w-full object-cover opacity-90"
+                  className="h-full w-full object-cover object-center"
                   loading="eager"
+                  decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050a18] via-[#050a18]/20 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#050a18]/75 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#050a18] via-[#050a18]/65 to-transparent" />
 
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/80">
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/85">
                   <span>Al Mubarak Center</span>
                   <span className="inline-flex items-center gap-1.5 text-[#b6f27e]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#7ac143]" />
@@ -150,11 +161,11 @@ export function HomePage() {
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 grid grid-cols-2 gap-4 border-t border-white/15 pt-3.5 sm:pt-5">
                   <div>
                     <p className="text-2xl sm:text-3xl font-normal tracking-tight text-white">20+</p>
-                    <p className="text-[11px] sm:text-xs text-white/65">Years in Sharjah</p>
+                    <p className="text-[11px] sm:text-xs text-white/70">Years in Sharjah</p>
                   </div>
                   <div>
                     <p className="text-2xl sm:text-3xl font-normal tracking-tight text-[#b6f27e]">6</p>
-                    <p className="text-[11px] sm:text-xs text-white/65">Disciplines</p>
+                    <p className="text-[11px] sm:text-xs text-white/70">Disciplines</p>
                   </div>
                 </div>
               </div>
@@ -334,8 +345,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Closing Concierge Strip (extra bottom padding on mobile for sticky bar) */}
-      <section className="bg-[#f5f4f0] pt-14 pb-28 sm:py-20 text-[#060d1f]">
+      {/* 4. Closing Concierge Strip */}
+      <section className="bg-[#f5f4f0] py-14 sm:py-20 text-[#060d1f]">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
           <div className="atelier-hero-bg rounded-[1.75rem] sm:rounded-[2.25rem] px-6 py-10 sm:px-14 sm:py-14 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-white/10">
             <div>
@@ -356,9 +367,10 @@ export function HomePage() {
                 Book Appointment
               </Link>
               <a
-                href={buildWhatsAppUrl(whatsappMessages.general)}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`WhatsApp Concierge (${WHATSAPP_DISPLAY})`}
                 className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-medium text-white active:scale-[0.98] hover:bg-white/10 transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-[#b6f27e]" />
@@ -368,35 +380,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Mobile-Only Sticky Bottom Thumb Action Bar */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#060d1f]/90 backdrop-blur-xl border-t border-white/10 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
-        <div className="grid grid-cols-3 gap-2">
-          <a
-            href={`tel:${siteConfig.phoneRaw}`}
-            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] text-xs font-medium text-white active:scale-95"
-          >
-            <Phone className="w-3.5 h-3.5 text-[#b6f27e]" />
-            Call
-          </a>
-          <a
-            href={buildWhatsAppUrl(whatsappMessages.general)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full border border-[#7ac143]/40 bg-[#7ac143]/15 text-xs font-medium text-[#b6f27e] active:scale-95"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-            WhatsApp
-          </a>
-          <Link
-            to="/book"
-            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#7ac143] text-xs font-semibold text-[#060d1f] active:scale-95"
-          >
-            <Calendar className="w-3.5 h-3.5" />
-            Book
-          </Link>
-        </div>
-      </div>
     </>
   );
 }
