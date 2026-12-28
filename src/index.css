@@ -3,55 +3,86 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --obsidian: #060d1f;
+    --cobalt: #25408f;
+    --lime: #7ac143;
+    --lime-bright: #b6f27e;
+    --gallery: #f5f4f0;
+  }
+
   html {
     scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--obsidian);
     -webkit-tap-highlight-color: transparent;
   }
-  body {
-    @apply bg-white text-navy-900 font-sans overflow-x-hidden;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-semibold tracking-tight text-brand-blue;
-    line-height: 1.18;
-  }
-  *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-green;
-  }
-}
 
-@media (max-width: 1023px) {
-  button, a, input, select, textarea {
-    touch-action: manipulation;
+  body {
+    background-color: var(--gallery);
+    color: var(--obsidian);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-[0.98];
-  }
-  .btn-primary {
-    @apply bg-brand-blue text-white hover:bg-brand-blueDark shadow-soft;
-  }
-  .btn-accent {
-    @apply bg-brand-green text-white hover:bg-brand-greenDark shadow-soft;
-  }
-  .btn-outline {
-    @apply border border-brand-blue/25 text-brand-blue bg-white hover:bg-brand-blueLight;
-  }
-  .btn-whatsapp {
-    @apply bg-[#25D366] text-white hover:bg-[#1da851] shadow-soft;
-  }
   .container-app {
-    @apply max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1380px] px-4 sm:px-8;
+  }
+
+  .clinic-card {
+    @apply rounded-[1.75rem] bg-white ring-1 ring-[#060d1f]/10 shadow-[0_14px_40px_-24px_rgba(6,13,31,0.18)] transition-all duration-300;
+  }
+
+  .clinic-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-[#25408f]/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25408f];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply bg-[#060d1f] text-white hover:bg-[#25408f];
+  }
+
+  .btn-accent {
+    @apply bg-[#7ac143] text-[#060d1f] hover:bg-[#b6f27e];
+  }
+
+  .btn-outline {
+    @apply border border-[#060d1f]/20 bg-white text-[#060d1f] hover:border-[#25408f] hover:text-[#25408f];
+  }
+
+  .btn-whatsapp {
+    @apply bg-[#25D366] text-white hover:brightness-105;
+  }
+
+  .btn-sheen {
+    @apply relative overflow-hidden;
   }
 }
 
-@keyframes slideIn {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+.atelier-hero-bg {
+  background:
+    radial-gradient(900px circle at 82% 18%, rgba(122, 193, 67, 0.22), transparent 55%),
+    radial-gradient(760px circle at 18% 85%, rgba(37, 64, 143, 0.48), transparent 60%),
+    linear-gradient(160deg, #050a18 0%, #0b1636 52%, #071226 100%);
 }
-.animate-slide-in {
-  animation: slideIn 0.22s ease-out forwards;
+
+.atelier-grid-line {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
