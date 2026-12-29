@@ -8,12 +8,19 @@ import {
   type Article as HealthArticle,
 } from '@/data/healthGuide';
 
+type HealthArticleCard = HealthArticle & {
+  category?: string;
+  excerpt?: string;
+  image?: string;
+  readTime?: string;
+};
+
 export function HealthGuidePage() {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const articles = useMemo<HealthArticle[]>(
-    () => (Array.isArray(healthArticles) ? healthArticles : []),
+  const articles = useMemo<HealthArticleCard[]>(
+    () => (Array.isArray(healthArticles) ? (healthArticles as HealthArticleCard[]) : []),
     []
   );
 

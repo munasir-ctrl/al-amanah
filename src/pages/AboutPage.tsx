@@ -115,34 +115,76 @@ export function AboutPage() {
       />
 
       {/* Atelier Hero */}
-      <section className="atelier-hero-bg relative overflow-hidden border-b border-white/10 py-20 md:py-28 text-white">
+      <section className="atelier-hero-bg relative overflow-hidden border-b border-white/10 py-14 sm:py-20 lg:py-24 text-white">
         <div className="atelier-grid-line pointer-events-none absolute inset-0 opacity-60" />
 
         <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-8">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeIn}
-            className="mx-auto max-w-4xl text-center"
-          >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#b6f27e] backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-[#7ac143]" />
-              <span>Established 2003 &bull; Sharjah, UAE</span>
-            </div>
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeIn}
+              className="text-center lg:col-span-6 lg:text-left"
+            >
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#b6f27e] backdrop-blur-md">
+                <Sparkles className="h-3.5 w-3.5 text-[#7ac143]" />
+                <span>Established 2003 &bull; Sharjah, UAE</span>
+              </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.035em] leading-[1.06]">
-              A Legacy of Clinical Excellence &amp;{' '}
-              <span className="italic text-[#b6f27e]">Compassionate Care</span>
-            </h1>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.035em] leading-[1.06]">
+                A Legacy of Clinical Excellence &amp;{' '}
+                <span className="italic text-[#b6f27e]">Compassionate Care</span>
+              </h1>
 
-            <div className="mx-auto my-7 h-px w-20 bg-[#7ac143]" />
+              <div className="mx-auto lg:mx-0 my-6 h-px w-20 bg-[#7ac143]" />
 
-            <p className="mx-auto max-w-3xl text-base sm:text-lg md:text-xl leading-relaxed text-white/75">
-              For over two decades, Al Amanah Medical Center has stood as a pillar of health and
-              wellness in Sharjah—uniting experienced practitioners, modern clinical care, and
-              patient-first dedication.
-            </p>
-          </motion.div>
+              <p className="mx-auto lg:mx-0 max-w-2xl text-base sm:text-lg leading-relaxed text-white/75">
+                For over two decades, Al Amanah Medical Center has stood as a pillar of health and
+                wellness in Sharjah—uniting experienced practitioners, modern clinical care, and
+                patient-first dedication.
+              </p>
+
+              <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
+                <Link
+                  to="/book"
+                  className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#7ac143] px-6 py-3 text-xs sm:text-sm font-semibold text-[#060d1f] hover:bg-[#b6f27e] transition-colors"
+                >
+                  <Calendar className="h-4 w-4" />
+                  <span>Book an Appointment</span>
+                </Link>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WhatsApp Desk (${WHATSAPP_DISPLAY})`}
+                  className="min-h-[44px] inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-6 py-3 text-xs sm:text-sm font-medium text-white hover:border-[#b6f27e]/60 transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#b6f27e]" />
+                  <span>WhatsApp Desk</span>
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Reference-Matched Full-Bleed Reception Frame */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6"
+            >
+              <div className="overflow-hidden rounded-[1.85rem] border-[3px] border-white/90 bg-white p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.4rem] bg-white">
+                  <img
+                    src="/amanah.png"
+                    alt="Al Amanah Medical Center reception and facility in Sharjah"
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -229,12 +271,12 @@ export function AboutPage() {
               className="lg:col-span-5"
             >
               <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#060d1f] p-3 text-white shadow-[0_20px_50px_-24px_rgba(6,13,31,0.45)]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.3rem] bg-[#0d1b3e]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.3rem] bg-white">
                   <img
                     src="/amanah.png"
                     alt="Al Amanah Medical Center Sharjah"
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-center"
                   />
                 </div>
 

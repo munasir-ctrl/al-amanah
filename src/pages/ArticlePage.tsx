@@ -20,6 +20,12 @@ import { whatsappMessages } from '@/lib/whatsapp';
 const WHATSAPP_NUMBER = '971541442899';
 const WHATSAPP_DISPLAY = '+971 54 144 2899';
 
+type HealthGuideArticle = HealthArticle & {
+  readTime?: string;
+  date?: string;
+  image?: string;
+};
+
 function getWhatsAppHref(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
@@ -28,13 +34,15 @@ export function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const [copied, setCopied] = useState(false);
 
-  const articles = useMemo<HealthArticle[]>(
-    () => (Array.isArray(healthArticles) ? healthArticles : []),
+  const articles = useMemo<HealthGuideArticle[]>(
+    () => (Array.isArray(healthArticles) ? (healthArticles as HealthGuideArticle[]) : []),
     []
   );
 
-  const article = useMemo(
-    () => (slug ? getArticleBySlug(slug) : undefined) ?? articles[0],
+  const article = useMemo<HealthGuideArticle | undefined>(
+    () =>
+      ((slug ? (getArticleBySlug(slug) as HealthGuideArticle | undefined) : undefined) ??
+        articles[0]),
     [articles, slug]
   );
 
@@ -86,11 +94,15 @@ export function ArticlePage() {
     );
   }
 
+  const displayDate = article.date ?? article.updatedDate ?? article.publishedDate;
+
   const paragraphs = Array.isArray(article.content)
     ? article.content
-    : article.excerpt
-      ? [article.excerpt]
-      : [];
+    : article.content
+      ? article.content.split(/\n\n+/).filter(Boolean)
+      : article.excerpt
+        ? [article.excerpt]
+        : [];
 
   return (
     <>
@@ -125,7 +137,7 @@ export function ArticlePage() {
                   {article.readTime}
                 </span>
               ) : null}
-              {article.date ? <span>{article.date}</span> : null}
+              {displayDate ? <span>{displayDate}</span> : null}
             </div>
 
             <h1 className="text-3xl font-normal leading-[1.08] tracking-[-0.03em] sm:text-5xl">

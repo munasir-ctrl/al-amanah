@@ -231,4 +231,4 @@ export function MedicalBoardSection({
   );
 }
 
-export default MedicalBoardSection;
+export default MedicalBoardSection;     
