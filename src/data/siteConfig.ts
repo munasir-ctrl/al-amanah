@@ -17,10 +17,10 @@ export const siteConfig = {
   phoneRaw: '+97165615545',
   email: 'amcdiabetes@gmail.com',
   whatsapp: {
-    general: '971506379389',
+    general: '971541442899',
     dental: '971564671652',
     ent: '971509803434',
-    diabetes: '971506379389',
+    diabetes: '971541442899',
   },
   hours: [
     { day: 'Saturday – Thursday', time: '9:00 AM – 10:00 PM' },
