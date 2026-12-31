@@ -1,6 +1,51 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RWM5RT4P3D"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-RWM5RT4P3D');
+
+      // Global click tracker for WhatsApp, Phone, and Email links
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('a[href]');
+        if (!link) return;
+
+        var href = link.href || '';
+        var linkText = (link.textContent || link.getAttribute('aria-label') || 'icon').trim().slice(0, 60);
+        var pagePath = window.location.pathname;
+
+        // 1. WhatsApp clicks (wa.me, api.whatsapp.com, web.whatsapp.com)
+        if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)) {
+          gtag('event', 'whatsapp_click', {
+            link_url: href,
+            link_text: linkText,
+            page_path: pagePath
+          });
+        }
+        // 2. Phone call clicks (tel:)
+        else if (href.toLowerCase().startsWith('tel:')) {
+          gtag('event', 'phone_click', {
+            link_url: href,
+            link_text: linkText,
+            page_path: pagePath
+          });
+        }
+        // 3. Email clicks (mailto:)
+        else if (href.toLowerCase().startsWith('mailto:')) {
+          gtag('event', 'email_click', {
+            link_url: href,
+            link_text: linkText,
+            page_path: pagePath
+          });
+        }
+      });
+    </script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#060d1f" />

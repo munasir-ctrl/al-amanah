@@ -87,7 +87,7 @@ export function ContactPage() {
                       {siteConfig.phone}
                     </a>
                     <p className="text-xs text-slate-500 font-medium">
-                      Dental: 056 467 1652 &bull; ENT: 050 980 34 34
+                      Dental: 054 144 2899 &bull; ENT: 054 144 2899
                     </p>
                   </div>
                 </div>
